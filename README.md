@@ -15,7 +15,7 @@ AI-powered job market insights dashboard that analyzes real job postings to iden
 ## Tech Stack
 
 - **Frontend**: Streamlit
-- **Backend**: Python
+- **Backend**: Python3
 - **Database**: SQLite
 - **AI**: Google Gemini API
 - **Visualization**: Plotly
@@ -25,24 +25,40 @@ AI-powered job market insights dashboard that analyzes real job postings to iden
 
 1. Clone the repository:
 ```bash
-git clone <repository-url>
+git clone <https://github.com/RowdySkillsync/rskillsync.git>
 cd rskillsync
 ```
 
-2. Install dependencies:
+2. Create an enviornment
+```bash
+python3 -m venv venv
+```
+- Activate the enviornment
+```bash 
+source venv/bin/activate
+```
+
+3. Install dependencies:
 ```bash
 pip install -r requirements.txt
 ```
 
-3. Set up environment variables:
+4. Set up environment variables:(optional for now)
 ```bash
 # Create .env file with your API keys
 echo "GEMINI_API_KEY=your_api_key_here" > .env
 ```
 
-4. Run the application:
+5. Run the application:
 ```bash
 streamlit run main.py
+```
+6. Open ```http://localhost:8501 ```in your browser to see the WebApp running.
+
+7. To stop Environment 
+
+```bash 
+deactivate 
 ```
 
 ## Project Structure

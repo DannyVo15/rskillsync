@@ -25,7 +25,7 @@ AI-powered job market insights dashboard that analyzes real job postings to iden
 
 1. Clone the repository:
 ```bash
-git clone <https://github.com/RowdySkillsync/rskillsync.git>
+git clone https://github.com/RowdySkillsync/rskillsync.git
 cd rskillsync
 ```
 

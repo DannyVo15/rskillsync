@@ -1,0 +1,17 @@
+# Frontend (Streamlit UI)
+streamlit>=1.28.0
+
+# Data Processing (CSV handling)
+pandas>=2.0.0
+
+# Analytics & Visuals (Charts)
+plotly>=5.17.0
+
+# AI Integration (APIs)
+requests>=2.31.0
+python-dotenv>=1.0.0 #Keep API keys secure
+google-generativeai>=0.3.0    # Gemini AI API
+
+
+# Testing
+pytest>=7.4.0

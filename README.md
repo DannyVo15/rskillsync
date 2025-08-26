@@ -1,0 +1,85 @@
+# RSkillSync
+
+[Features](#features) | [Installation](#installation) | [Tech stack](#tech-stack) | [Project structure](#project-structure)
+
+AI-powered job market insights dashboard that analyzes real job postings to identify trending skills, technologies, and market demands.
+
+## Features
+
+- **Job Data Analysis**: Process and analyze job posting data from CSV files
+- **AI-Powered Insights**: Generate intelligent summaries and recommendations using Gemini AI
+- **Interactive Visualizations**: Dynamic charts and analytics powered by Plotly
+- **Skills Tracking**: Identify trending skills and technologies in the job market
+- **Streamlit Dashboard**: Clean, responsive web interface
+
+## Tech Stack
+
+- **Frontend**: Streamlit
+- **Backend**: Python
+- **Database**: SQLite
+- **AI**: Google Gemini API
+- **Visualization**: Plotly
+- **Data Processing**: Pandas
+
+## Installation
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd rskillsync
+```
+
+2. Install dependencies:
+```bash
+pip install -r requirements.txt
+```
+
+3. Set up environment variables:
+```bash
+# Create .env file with your API keys
+echo "GEMINI_API_KEY=your_api_key_here" > .env
+```
+
+4. Run the application:
+```bash
+streamlit run main.py
+```
+
+## Project Structure
+
+```
+rskillsync/
+├── main.py                 # Main Streamlit application
+├── requirements.txt        # Python dependencies
+├── ai/                    # AI integration modules
+│   ├── recommendations.py # Job/skill recommendations
+│   └── summarizer.py      # Data summarization
+├── analytics/             # Data visualization
+│   ├── charts.py         # Chart generation
+│   └── reports.py        # Report generation
+├── data/                 # Data storage
+│   └── sample_jobs.csv   # Sample job data
+├── data_processing/      # Data handling
+│   ├── cleaning.py       # Data cleaning utilities
+│   └── upload.py         # File upload processing
+├── database/             # Database layer
+│   └── db.py            # Database operations
+├── frontend/             # UI components
+│   ├── app.py           # Main app logic
+│   └── components.py    # Reusable UI components
+└── tests/               # Test files
+```
+
+## Usage
+
+1. Upload job posting data via the web interface
+2. View AI-generated insights and summaries
+3. Explore interactive charts and analytics
+4. Download reports and recommendations
+
+## Development
+
+Run tests:
+```bash
+pytest tests/
+```

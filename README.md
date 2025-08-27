@@ -99,3 +99,9 @@ Run tests:
 ```bash
 pytest tests/
 ```
+
+## DOC
+```
+https://docs.google.com/document/d/1-HO4zbqzgWJ0pczchi0k7RLw1mhRhjbWuAGhB24wMH0/edit?usp=sharing
+
+```

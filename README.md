@@ -100,8 +100,11 @@ Run tests:
 pytest tests/
 ```
 
-## DOC
-```
+## Git Guide DOC
+
 https://docs.google.com/document/d/1-HO4zbqzgWJ0pczchi0k7RLw1mhRhjbWuAGhB24wMH0/edit?usp=sharing
 
-```
+
+## Docmentation file 
+
+https://docs.google.com/document/d/1OGwZ45P91RKgWjPBx2xAJJupMZNUkb-yokrigO8MtTo/edit?tab=t.7mevk9agbwyc

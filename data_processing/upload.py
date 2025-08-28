@@ -3,7 +3,7 @@ import pandas as pd
 import plotly.express as px
 
 # Load the dataset
-filepath = "C:/Users/elves/Downloads/rskillsync/data/Jobdataset.csv"
+filepath = "../rskillsync/data/Jobdataset.csv"
 df = pd.read_csv(filepath)
 
 # Preview columns to adjust plotting as needed

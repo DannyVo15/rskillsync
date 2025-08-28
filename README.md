@@ -100,7 +100,7 @@ Run tests:
 pytest tests/
 ```
 
-## Git Guide DOC
+## Git Guide Docmentation
 
 https://docs.google.com/document/d/1-HO4zbqzgWJ0pczchi0k7RLw1mhRhjbWuAGhB24wMH0/edit?usp=sharing
 

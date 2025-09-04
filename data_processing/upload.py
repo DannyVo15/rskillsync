@@ -17,15 +17,50 @@ if 'Job_Title' in df.columns:
     fig1.show()
 
 # Example: Plot pay scales (assuming 'Salary' column exists)
-if 'Salary_Estimate' in df.columns:
-    fig2 = px.histogram(df, x='Salary_Estimate', nbins=30, title='Salary Distribution')
+if 'Salary_Estimate' in df.columns and 'Avg_SalaryK' in df.columns:
+    # Sort salary estimates from low to high
+    sorted_df = df.sort_values(by='Avg_SalaryK', ascending=True)
+    fig2 = px.histogram(
+        sorted_df,
+        x='Avg_SalaryK',
+        nbins=40,
+        title='Salary Distribution (Sorted)',
+        labels={'Avg_SalaryK': 'Average Salary (K USD)'}
+    )
+    fig2.update_layout(
+        xaxis_title='Average Salary (K USD)',
+        yaxis_title='Number of Jobs',
+        xaxis=dict(
+            tickmode='linear',
+            tick0=0,
+            dtick=10  # Show labels every 10K
+        ),
+        yaxis=dict(
+            tickmode='linear',
+            tick0=0,
+            dtick=10  # Show labels every 5 jobs
+        ),
+        
+        bargroupgap=0.01  # Extra gap between groups if any
+    )
+    # Add pillar (bin) labels
+    fig2.update_traces(
+        texttemplate='%{x}', 
+        textposition='inside',
+        marker_line_width=2,  # Add separator lines between bars
+        marker_line_color='black'
+    )
     fig2.show()
 
-# Example: Plot requirements (assuming 'Requirements' column exists and is categorical)
-if 'Degree' in df.columns:
-    # If requirements are comma-separated, explode them
-    reqs = df['Requirements'].dropna().str.split(',').explode().str.strip()
-    req_counts = reqs.value_counts().reset_index()
-    req_counts.columns = ['Requirement', 'Count']
-    fig3 = px.bar(req_counts.head(20), x='Requirement', y='Count', title='Top 20 Job Requirements')
+# Example: Plot requirements (based on individual requirement columns)
+requirement_columns = ['Python', 'spark', 'aws', 'excel', 'sql_', 'sas', 'keras', 'pytorch', 'scikit', 'tensor', 'hadoop', 'tableau', 'bi', 'flink', 'mongo']
+existing_columns = [col for col in requirement_columns if col in df.columns]
+
+if existing_columns:
+    # Count how many jobs require each skill (assuming 1/True/yes means required)
+    req_counts = {}
+    for col in existing_columns:
+        req_counts[col] = df[col].notnull().sum() if df[col].dtype == object else df[col].astype(bool).sum()
+    req_counts_df = pd.DataFrame(list(req_counts.items()), columns=['Requirement', 'Count'])
+    fig3 = px.bar(req_counts_df.sort_values('Count', ascending=False), x='Requirement', y='Count', title='Job Requirements Frequency')
     fig3.show()

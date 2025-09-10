@@ -39,6 +39,16 @@ def ask_job_recommendation(questions, df_subset):
     response = model.generate_content([prompt])
     return response.text
 
+prompt = f""" the user has the following resume:
+    
+    {resume}
+
+    Available job listings are as follows:
+    {df_subset}
+
+    1. Recommend the best matching jobs for this user.
+    2. Provide a short AI-generated summary of why these jobs are a good fit.
+    """
 
     # Create a session state variable to store the chat messages. This ensures that the
     # messages persist across reruns.

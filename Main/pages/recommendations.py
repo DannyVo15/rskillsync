@@ -17,7 +17,7 @@ genai.configure(api_key=genai_api_key)
 model = genai.GenerativeModel("gemini-1.5-flash")
 
 #read csv file
-df = pd.read_csv('/Users/fabricesikpa/Downloads/School/Classes/CS4360/rskillsync/data/Jobdataset.csv')
+df = pd.read_csv('data/Jobdataset.csv')
 
 def find_relevant_jobs(query, df,):
     q=query.lower()

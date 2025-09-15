@@ -4,7 +4,7 @@ import pandas as pd             # Pandas for data manipulation
 import plotly.express as px     # Plotly for charts
 import base64                   # For encoding logo image
 from pathlib import Path        # For asset path handling
-
+from database.db import get_connection, save_to_db
 # Page setup
 st.set_page_config(page_title="Rowdy Skillsync", layout="wide")
 
@@ -77,6 +77,29 @@ data = [
      "salary_min": 80000, "salary_max": 110000, "skills": "SQL, Power BI, ETL"},
 ]
 df = pd.DataFrame(data)
+
+# Get database connection
+conn = get_connection()
+
+# Title
+st.title("Rowdy SkillSync")
+
+# Upload
+uploaded_file = st.file_uploader("Upload CSV", type=['csv'])
+
+if uploaded_file:
+    # Read CSV
+    df = pd.read_csv(uploaded_file)
+    
+    # Save to database (filtering happens inside save_to_db)
+    rows = save_to_db(df, conn)
+    if rows > 0:
+        st.success(f"✅ Saved {rows} rows to database")
+    else:
+        st.error("❌ No matching columns found in CSV")
+    
+    # Show data
+    st.dataframe(df)
 
 # Sidebar: NAV + Filters
 st.sidebar.title("Navigation")

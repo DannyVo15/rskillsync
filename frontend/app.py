@@ -109,6 +109,8 @@ def render_kpis(df_view: pd.DataFrame):
         )
 
 
+
+
 def render_table(df_view: pd.DataFrame):
     """Jobs table"""
     st.subheader("Job Postings")
